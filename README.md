@@ -137,8 +137,8 @@ All parameters live in the `Config` class at the top of the notebook:
 | `START_DATE` | `'2020-01-01'` | Backtest start date |
 | `MAX_LEVERAGE` | `2.0` | Maximum leverage multiplier |
 | `ATR_PERIOD` | `14` | Lookback for ATR calculation |
-| `ATR_MULTIPLIER` | `2.0` | Multiplier for stop distance |
-| `TRAIN_WINDOW_YEARS` | `1` | Warm-up window before simulation starts |
+| `ATR_MULTIPLIER` | `2.5` | Multiplier for stop distance |
+| `TRAIN_WINDOW_YEARS` | `1.0` | Warm-up window before simulation starts |
 | `TEST_WINDOW_MONTHS` | `1` | Rebalance frequency |
 
 ---
