@@ -114,9 +114,23 @@ The generated Fact Sheet contains five panels:
 
 ### Option A — Google Colab (Recommended)
 
-1. Open the `.ipynb` file in [Google Colab](https://colab.research.google.com/)
-2. Run all cells — the notebook auto-installs its dependencies
-3. The Fact Sheet renders inline
+Open a **fresh** copy of the notebook from GitHub `main`. An already-open Colab tab can keep the old one-cell notebook, which still draws the old fact sheet and can stop at 2026-12-29.
+
+1. In Colab: **File → Open notebook → GitHub**
+2. Repository: `SecondOrderEdge/LORAS-Framework`
+3. Open `bitcoin_eth_sol_momentum_strategy_backtest.ipynb` from branch `main`
+4. **Runtime → Run all**
+5. The first code cell clones the repo, or pulls `/content/LORAS-Framework` if that folder is already there, then installs requirements
+6. Leave `MODE = "corrected"` in the next code cell
+7. Confirm the printed line `LAST DATA DATE:` is the latest completed daily close, then check the chart
+
+Expected corrected output:
+- Chart title says **CORRECTED MODE**
+- Live orders date is the latest completed close, for example `2026-12-30` while 31 December is still open
+- File written in Colab: `/content/LORAS-Framework/output/factsheet_corrected.png`
+- BTC row shows **0.0%** allocation and **CASH** when leverage is 0x
+
+If the chart still says the old title and ends on 2026-12-29, the old notebook is still open. Close that tab and open the file again from GitHub `main`.
 
 ### Option B — Local Python (3.9+)
 
