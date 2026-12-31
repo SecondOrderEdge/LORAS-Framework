@@ -54,7 +54,7 @@ def run_mode(mode: str, out_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=["original", "corrected", "both"], default="both")
+    parser.add_argument("--mode", choices=["original", "corrected", "both"], default="corrected")
     parser.add_argument("--outdir", default="output")
     args = parser.parse_args()
 

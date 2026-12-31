@@ -143,6 +143,11 @@ def fetch_market_data(
         # then drop the incomplete UTC day.
         end = (today + timedelta(days=1)).strftime("%Y-%m-%d")
 
+    # Always download live prices. This project does not read a local price cache.
+    print(
+        f"Fresh Yahoo download {cfg.start_date} -> {end} "
+        f"(exclusive end; incomplete UTC day is dropped unless published_snapshot=True)"
+    )
     raw = _download_yahoo(cfg.tickers, cfg.start_date, end)
     prices, opens, highs, lows = _extract_ohlc(raw)
 
