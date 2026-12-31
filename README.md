@@ -7,7 +7,7 @@
 
 > **For educational and research use only. Not investment advice. Not a trading system. See [disclaimer](#compliance--legal-disclaimer) below.**
 
-A Python notebook that downloads historical crypto price data and generates a clean, white-background **"Fact Sheet"** style research report for a simple momentum/rotation strategy across BTC, ETH, and SOL. Includes a walk-forward backtest, drawdown profile, allocation history, and a live-signal desk table.
+A Python notebook that downloads historical crypto price data and generates a clean, white-background **"Fact Sheet"** style research report for a simple momentum/rotation strategy across BTC, ETH, and SOL. Includes the original backtest, a labeled corrected mode, drawdown profile, allocation history, and a live-signal desk table.
 
 ---
 
@@ -53,8 +53,11 @@ The framework is designed to structure research output the way a portfolio manag
    - Breakout filter: price vs prior 20-day high (Donchian-style)
    - Momentum score: `(Price / SMA50) × (RSI / 50)`
    - Stop level: ATR-based trailing stop `ATR(14) × multiplier`
-4. **Runs a walk-forward backtest** with monthly rebalancing, a BTC regime guard, and dynamic leverage
+4. **Runs the published monthly-rebalance backtest** with a BTC regime guard and dynamic leverage
 5. **Generates a single-page Fact Sheet** with performance, risk metrics, allocation history, and a live signals table
+6. **Offers a labeled corrected mode** that uses next-bar fills, trading costs, borrow on leverage, simulated stops, and 365-day metrics
+
+See [AUDIT.md](AUDIT.md) for the independent review of the published results.
 
 ---
 
@@ -121,7 +124,16 @@ The generated Fact Sheet contains five panels:
 # Install dependencies
 pip install -r requirements.txt
 
-# Launch the notebook
+# Corrected fact sheet (default research output)
+python run_factsheet.py --mode corrected
+
+# Original published rules, still available
+python run_factsheet.py --mode original
+
+# Full audit comparison
+python run_audit.py
+
+# Or launch the notebook and set MODE to "original" or "corrected"
 jupyter notebook bitcoin_eth_sol_momentum_strategy_backtest.ipynb
 ```
 
@@ -143,9 +155,18 @@ All parameters live in the `Config` class at the top of the notebook:
 
 ---
 
+## Modes
+
+| Mode | What it does |
+|------|----------------|
+| `original` | Published notebook rules, kept for reproduction |
+| `corrected` | Next-bar execution, 10 bps per side, 10% borrow on leverage, simulated ATR trailing stops, calendar-month rebalance, geometric CAGR and 365-day Sharpe |
+
+The data fetch now runs through the latest **completed** daily close. An unfinished UTC day is dropped.
+
 ## Known Limitations
 
-This project is intentionally simplified for research illustration. Before drawing any conclusions:
+This project is intentionally simplified for research illustration. Before drawing any conclusions, read [AUDIT.md](AUDIT.md). In short:
 
 1. **Data quality** — Yahoo Finance crypto data may contain missing values, timing quirks, and exchange-specific differences. `Adj Close` behavior for crypto differs from equities.
 2. **Lookahead bias** — The script attempts to use prior-day signals for daily decisions, but does not model realistic execution.

@@ -66,6 +66,8 @@ Thumbs.db
 generated_*.png
 output_*.png
 backtest_results/
+output/*.png
+output/*.json
 
 # Secrets / credentials (never commit these)
 .env.local
