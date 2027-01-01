@@ -373,14 +373,23 @@ def _norm_cdf(x: float) -> float:
 
 
 def deflated_sharpe(rets: pd.Series, rf: pd.Series, trial_sharpes: list[float], n_trials: int) -> float:
+    """Bailey and Lopez de Prado deflated Sharpe.
+
+    The test uses the per-period Sharpe, mean/std of daily excess returns.
+    The annualized Sharpe reported elsewhere is sqrt(365) times larger and
+    must not be plugged into this formula. trial_sharpes are the annualized
+    Sharpes of the variants tried on the same sample; they are converted
+    back to per-period units before the trial variance is measured.
+    """
     excess = (rets - rf.reindex(rets.index).fillna(0.0)).dropna()
     n = len(excess)
     if n < 10 or excess.std(ddof=1) == 0:
         return np.nan
-    sr = float(excess.mean() / excess.std(ddof=1) * np.sqrt(365))
+    sr = float(excess.mean() / excess.std(ddof=1))
     skew = float(excess.skew())
-    kurt = float(excess.kurt()) + 3.0  # pandas kurt is excess
-    sr_std = float(np.std(trial_sharpes, ddof=1)) if len(trial_sharpes) > 1 else 0.0
+    kurt = float(excess.kurt()) + 3.0  # pandas kurt is excess; formula wants Pearson kurtosis
+    trial_daily = [s / np.sqrt(365) for s in trial_sharpes]
+    sr_std = float(np.std(trial_daily, ddof=1)) if len(trial_daily) > 1 else 0.0
     gamma = 0.5772156649
     if n_trials <= 1 or sr_std == 0:
         sr_star = 0.0
