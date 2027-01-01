@@ -57,7 +57,7 @@ The framework is designed to structure research output the way a portfolio manag
 5. **Generates a single-page Fact Sheet** with performance, risk metrics, allocation history, and a live signals table
 6. **Offers a labeled corrected mode** that uses next-bar fills, trading costs, borrow on leverage, simulated stops, and 365-day metrics
 
-See [AUDIT.md](AUDIT.md) for the independent review of the published results.
+See [AUDIT.md](AUDIT.md) for the independent review of the published results. The later holdout study is in [IMPROVEMENT_SUMMARY.md](IMPROVEMENT_SUMMARY.md); it did not change the live corrected rules.
 
 ---
 
@@ -114,9 +114,9 @@ The generated Fact Sheet contains five panels:
 
 ### Option A — Google Colab (Recommended)
 
-1. Open the `.ipynb` file in [Google Colab](https://colab.research.google.com/)
-2. Run all cells — the notebook auto-installs its dependencies
-3. The Fact Sheet renders inline
+1. In Colab, use **File → Open notebook → GitHub** and open `bitcoin_eth_sol_momentum_strategy_backtest.ipynb` from this repository.
+2. **Runtime → Run all**. The first code cell clones the repo, or updates it if the folder already exists, then installs requirements.
+3. Leave `MODE = "corrected"`. The fact sheet renders inline and prints the last data date.
 
 ### Option B — Local Python (3.9+)
 

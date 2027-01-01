@@ -1,0 +1,12 @@
+{
+  "sample_end": "2026-12-30",
+  "development_end": "2025-06-30",
+  "holdout_start": "2025-07-01",
+  "holdout_end": "2026-12-30",
+  "funding_coverage": 1.0,
+  "funding_used": true,
+  "n_trials": 7,
+  "baseline_development_sharpe": 0.578678440236825,
+  "recommended_from_development": "change1_turnover",
+  "preregistration_commit": "a19693296aaaa41e1643e0bca84b856bf4eca1a2"
+}

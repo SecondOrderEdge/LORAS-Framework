@@ -68,6 +68,8 @@ output_*.png
 backtest_results/
 output/*.png
 output/*.json
+!reports/*.csv
+!reports/*.json
 
 # Secrets / credentials (never commit these)
 .env.local
